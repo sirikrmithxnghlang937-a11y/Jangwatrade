@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>🔒 Secret Ghost Page</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: black;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #mainContent {
+      display: none;
+      text-align: center;
+    }
+
+    img {
+      width: 300px;
+      margin-top: 20px;
+    }
+
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    /* เอฟเฟกต์กระพริบ */
+    .flash {
+      animation: flash 0.2s infinite;
+    }
+
+    @keyframes flash {
+      0% { background: black; }
+      50% { background: red; }
+      100% { background: black; }
+    }
+
+    /* เอฟเฟกต์สั่น */
+    .shake {
+      animation: shake 0.1s infinite;
+    }
+
+    @keyframes shake {
+      0% { transform: translate(2px, 2px); }
+      25% { transform: translate(-2px, -2px); }
+      50% { transform: translate(2px, -2px); }
+      75% { transform: translate(-2px, 2px); }
+      100% { transform: translate(2px, 2px); }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🔐 ใส่รหัสก่อนเข้า</h2>
+  <input type="password" id="password" placeholder="ใส่รหัส...">
+  <button onclick="checkPassword()">เข้า</button>
+
+  <div id="mainContent">
+    <h1>👻 อย่าหันหลังกลับ...</h1>
+    <img src="2.jpg" alt="ghost">
+    <audio id="ghostSound" src="1.mp4"></audio>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const pass = document.getElementById("password").value;
+      if (pass === "123") {
+        document.querySelector("h2").style.display = "none";
+        document.querySelector("input").style.display = "none";
+        document.querySelector("button").style.display = "none";
+
+        const content = document.getElementById("mainContent");
+        content.style.display = "block";
+
+        const sound = document.getElementById("ghostSound");
+        sound.play();
+
+        // เปิดเอฟเฟกต์หลอน
+        document.body.classList.add("flash");
+        document.body.classList.add("shake");
+
+        // ล็อคออก
+        window.onbeforeunload = function () {
+          return "ออกไม่ได้นะ 👻";
+        };
+
+        // บังคับ fullscreen
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen();
+        }
+
+        // กันกดปุ่ม ESC (บางเบราว์เซอร์)
+        document.addEventListener("keydown", function(e) {
+          if (e.key === "Escape") {
+            e.preventDefault();
+          }
+        });
+      } else {
+        alert("รหัสผิด! 👻");
+      }
+    }
+  </script>
+
+</body>
+</html>
